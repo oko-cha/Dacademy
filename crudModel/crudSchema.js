@@ -1,27 +1,8 @@
-// const mongoose = require('mongoose');
-
-// const crudSchema = new mongoose.Schema({
-//   images: {
-//     profilePhoto:    String,
-//     schoolId:        String,
-//     ageVerification: String
-//   },
-//   course: {
-//     type: String,
-//     required: true,
-//     enum: [
-//       'Introduction to Biology',
-//       'Algebra & Functions',
-//       'English Composition',
-//       'Computer Basics'
-//     ]
-//   }
-// }, { timestamps: true });
-
-// module.exports = mongoose.model('crudCollection', crudSchema);
-
 
 const mongoose = require('mongoose');
+const bcrypt = require('bcrypt');
+
+// ─── Student Enrollment Schema ────────────────────────────────
 
 const crudSchema = new mongoose.Schema({
   schoolId: {
@@ -51,4 +32,35 @@ const crudSchema = new mongoose.Schema({
   }
 }, { timestamps: true });
 
-module.exports = mongoose.model('crudCollection', crudSchema);
+// ─── User Login Schema ────────────────────────────────────────
+
+const userSchema = new mongoose.Schema({
+  email: {
+    type: String,
+    required: true,
+    unique: true,
+    lowercase: true,
+    trim: true
+  },
+  password: {
+    type: String,
+    required: true
+  }
+}, { timestamps: true });
+
+// Hash password before saving
+userSchema.pre('save', async function (next) {
+  if (!this.isModified('password')) return next();
+  this.password = await bcrypt.hash(this.password, 10);
+  next();
+});
+
+// Compare password on login
+userSchema.methods.comparePassword = async function (entered) {
+  return await bcrypt.compare(entered, this.password);
+};
+
+// ─── Exports ──────────────────────────────────────────────────
+
+module.exports.CrudModel = mongoose.model('crudCollection', crudSchema);
+module.exports.UserModel = mongoose.model('userCollection', userSchema);
