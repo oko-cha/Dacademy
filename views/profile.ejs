@@ -1,0 +1,152 @@
+<link rel="stylesheet" href="/css/profile.css">
+
+<!-- 
+<div class="profile-card">
+    <div class="profile-header"></div>
+    <div class="profile-picture-container">
+        <img src="https://images.unsplash.com/photo-1535713875002-d1d0cf377fde?ixlib=rb-4.0.3&auto=format&fit=crop&w=400&q=80" alt="Profile Photo" class="profile-photo">
+    </div>
+    <div class="profile-details">
+        <h1 class="school-id">ID: STU-2023-045</h1>
+        <div class="info-group">
+            <span class="label">Age</span>
+            <span class="value">21 years old</span>
+        </div>
+        <div class="info-group">
+            <span class="label">Main Course(s)</span>
+            <div class="courses-container">
+                <span class="course-badge">Computer Science</span>
+                <span class="course-badge">Business Administration</span>
+            </div>
+        </div>
+    </div>
+    <div class="card-footer">
+        <a href="/index" class="btn-back">Back to Home</a>
+    </div>
+</div> -->
+
+
+<%
+  var courseLabels = {
+    computer_science: 'Computer Science',
+    business_admin:   'Business Administration',
+    mechanical_eng:   'Mechanical Engineering',
+    law:              'Law',
+    medicine:         'Medicine',
+    arts:             'Arts & Humanities'
+  };
+%>
+
+<div class="dashboard-container">
+
+    <!-- SIDEBAR -->
+    <aside class="sidebar">
+        <div class="sidebar-inner">
+            <div class="profile-pic-wrapper">
+                <% if (student.profilePhoto) { %>
+                    <img src="/uploads/<%= student.profilePhoto %>" alt="Profile Photo" class="profile-pic">
+                <% } else { %>
+                    <img src="https://images.unsplash.com/photo-1535713875002-d1d0cf377fde?ixlib=rb-4.0.3&auto=format&fit=crop&w=400&q=80" alt="Profile Photo" class="profile-pic">
+                <% } %>
+                <div class="status-dot"></div>
+            </div>
+
+            <h2 class="student-id"><%= student.schoolId %></h2>
+            <span class="student-role">Active Student</span>
+        </div>
+
+        <nav class="sidebar-menu">
+            <a href="#" class="menu-item active">My Profile</a>
+            <a href="#" class="menu-item">My Courses</a>
+            <a href="#" class="menu-item">Assignments</a>
+            <a href="#" class="menu-item">Settings</a>
+        </nav>
+
+        <div class="sidebar-footer">
+            <a href="/index" class="btn-logout">Logout</a>
+        </div>
+    </aside>
+
+    <!-- MAIN CONTENT -->
+    <main class="main-content">
+
+        <header class="content-header">
+            <div>
+                <h1>My Dashboard</h1>
+                <p>Welcome back! Here is your academic overview.</p>
+            </div>
+            <button class="btn-edit">Edit Profile</button>
+        </header>
+
+        <div class="stats-grid">
+            <div class="stat-card">
+                <div class="stat-icon" style="background:#ede9fe;color:#7c3aed;">ðŸŽ‚</div>
+                <div class="stat-info">
+                    <span class="stat-label">Age</span>
+                    <span class="stat-value"><%= student.age %> Years</span>
+                </div>
+            </div>
+            <div class="stat-card">
+                <div class="stat-icon" style="background:#dbeafe;color:#2563eb;">ðŸ“š</div>
+                <div class="stat-info">
+                    <span class="stat-label">Enrolled Courses</span>
+                    <span class="stat-value"><%= student.courses.length %> Active</span>
+                </div>
+            </div>
+            <div class="stat-card">
+                <div class="stat-icon" style="background:#dcfce7;color:#16a34a;">âœ…</div>
+                <div class="stat-info">
+                    <span class="stat-label">Status</span>
+                    <span class="stat-value">Good Standing</span>
+                </div>
+            </div>
+        </div>
+
+        <div class="details-grid">
+            <section class="detail-card courses-section">
+                <h3>Main Course(s)</h3>
+                <div class="course-list">
+                    <% student.courses.forEach(function(course) { %>
+                        <% var label = courseLabels[course] || course; %>
+                        <div class="course-item">
+                            <div class="course-color"></div>
+                            <div class="course-details">
+                                <span class="course-name"><%= label %></span>
+                                <div class="progress-bar-bg">
+                                    <div class="progress-bar-fill"></div>
+                                </div>
+                            </div>
+                            <span class="course-percent">0%</span>
+                        </div>
+                    <% }); %>
+                </div>
+            </section>
+
+            <section class="detail-card about-section">
+                <h3>Academic Info</h3>
+                <div class="info-rows">
+                    <div class="info-row">
+                        <span class="info-label">School ID</span>
+                        <span class="info-value"><%= student.schoolId %></span>
+                    </div>
+                    <div class="info-row">
+                        <span class="info-label">Age</span>
+                        <span class="info-value"><%= student.age %></span>
+                    </div>
+                    <div class="info-row">
+                        <span class="info-label">Courses</span>
+                        <span class="info-value">
+                            <% student.courses.forEach(function(c, i) { %>
+                                <%= courseLabels[c] || c %><%= i < student.courses.length - 1 ? ', ' : '' %>
+                            <% }); %>
+                        </span>
+                    </div>
+                    <div class="info-row">
+                        <span class="info-label">Profile Photo</span>
+                        <span class="info-value"><%= student.profilePhoto ? 'Uploaded' : 'Missing' %></span>
+                    </div>
+                </div>
+            </section>
+        </div>
+    </main>
+</div>

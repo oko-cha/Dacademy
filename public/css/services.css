@@ -1,0 +1,108 @@
+.contact { padding: 48px 40px; background: #f5f5f5; }
+@media(max-width: 600px) { .contact { padding: 32px 20px; } }
+
+.contact-title { font-family: Georgia, serif; font-size: clamp(1.6rem, 4vw, 2.4rem); font-weight: 400; color: #333; margin-bottom: 12px; }
+.contact-title span { color: #8db04a; }
+.contact-desc { font-size: 14px; color: #555; margin-bottom: 28px; line-height: 1.7; }
+
+.row { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; margin-bottom: 16px; }
+@media(max-width: 600px) { .row { grid-template-columns: 1fr; } }
+
+.contact input, .contact textarea {
+  width: 100%; border: none; background: #ebebeb;
+  padding: 14px 16px; font-size: 14px; color: #333; outline: none; font-family: inherit;
+}
+.contact input::placeholder, .contact textarea::placeholder { color: #999; }
+.contact textarea { height: 180px; resize: vertical; display: block; margin-bottom: 16px; }
+
+.check-row { display: flex; align-items: center; gap: 10px; margin-bottom: 24px; font-size: 13px; color: #555; }
+.check-row input[type=checkbox] { width: 15px; height: 15px; cursor: pointer; }
+
+.send-btn {
+  background: #888; color: #fff; border: none;
+  padding: 13px 32px; font-size: 12px; letter-spacing: 0.12em;
+  text-transform: uppercase; border-radius: 50px; cursor: pointer;
+}
+.send-btn:hover { background: #666; }
+
+
+.tutor-banner {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 20px;
+    padding: 20px 40px;
+    background: #f0f0e8;
+    flex-wrap: wrap;
+  }
+  .tutor-banner-text h3 {
+    font-family: Georgia, serif;
+    font-size: clamp(1.2rem, 3vw, 1.7rem);
+    font-weight: 400;
+    color: #2a4a7f;
+    margin-bottom: 4px;
+  }
+  .tutor-banner-text h3 span { color: #8db04a; }
+  .tutor-banner-text p { font-size: 13px; color: #666; }
+  .btn-register {
+    background: #8db04a; color: #fff; text-decoration: none;
+    padding: 12px 28px; border-radius: 50px; font-size: 12px;
+    font-weight: 700; letter-spacing: 0.1em; text-transform: uppercase; white-space: nowrap;
+  }
+  .btn-register:hover { background: #7a9a3c; }
+
+  /* Hero */
+  .tutor-hero {
+    position: relative;
+    width: 100%;
+    min-height: 340px;
+    background: #2a4a7f url('/images/1.jpg') center/cover no-repeat;
+    display: flex; align-items: center; justify-content: center;
+    text-align: center; padding: 60px 20px;
+  }
+  .tutor-hero::after {
+    content: ''; position: absolute; inset: 0;
+    background: rgba(30, 60, 110, 0.55);
+  }
+  .tutor-hero-content { position: relative; z-index: 1; color: #fff; max-width: 600px; }
+  .tutor-hero-content .call { font-size: 14px; font-weight: 600; margin-bottom: 10px; opacity: 0.9; }
+  .tutor-hero-content h2 {
+    font-family: Georgia, serif;
+    font-size: clamp(2rem, 6vw, 3.2rem);
+    margin-bottom: 14px;
+  }
+  .tutor-hero-content p { font-size: 14px; opacity: 0.9; margin-bottom: 28px; }
+  .btn-appt {
+    display: inline-block; background: #c8d832; color: #333; text-decoration: none;
+    padding: 14px 36px; border-radius: 50px; font-size: 12px;
+    font-weight: 700; letter-spacing: 0.12em; text-transform: uppercase;
+  }
+  .btn-appt:hover { background: #b5c22a; }
+
+
+
+  .teach {
+    background: #2a9aab;
+    padding: 48px 40px;
+    display: grid;
+    grid-template-columns: 1fr auto;
+    gap: 40px;
+    align-items: start;
+  }
+  @media(max-width: 700px) {
+    .teach { grid-template-columns: 1fr; padding: 32px 20px; }
+    .teach-img { display: none; }
+  }
+  .teach h2 { font-size: clamp(1.4rem, 4vw, 2rem); font-weight: 700; color: #fff; margin-bottom: 28px; }
+  .items { display: grid; grid-template-columns: 1fr 1fr; gap: 28px 32px; }
+  @media(max-width: 480px) { .items { grid-template-columns: 1fr; } }
+  .item-head { display: flex; align-items: center; gap: 14px; margin-bottom: 8px; }
+  .icon {
+    width: 44px; height: 44px; border-radius: 50%;
+    background: rgba(255,255,255,0.2);
+    display: flex; align-items: center; justify-content: center;
+    font-size: 18px; flex-shrink: 0;
+  }
+  .item-head h4 { color: #fff; font-size: 15px; font-weight: 700; margin: 0; }
+  .item p { font-size: 13px; color: rgba(255,255,255,0.85); line-height: 1.7; }
+  .teach-img img { width: 180px; border-radius: 8px; box-shadow: 0 8px 24px rgba(0,0,0,0.25); }
